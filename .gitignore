@@ -1,0 +1,5 @@
+# 画面写真とデザイン比較の作業物は置かない
+/shots/
+/options/
+.DS_Store
+__pycache__/

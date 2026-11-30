@@ -1,0 +1,183 @@
+{
+  "_readme": "ボタンや小見出しなど、画面の決まった文言。ja と en は同じ意味にそろえる。",
+  "lang_switch": {
+    "ja": "English",
+    "en": "日本語"
+  },
+  "nav_label": {
+    "ja": "ページ",
+    "en": "Pages"
+  },
+  "register_at": {
+    "ja": "{time}開始の{name}に参加登録する",
+    "en": "Register for {time} {name}"
+  },
+  "names_and": {
+    "ja": "＆",
+    "en": "&"
+  },
+  "open_full_app": {
+    "ja": "全40種・カメラ操作つきの画面を開く",
+    "en": "Open full version (40 molecules & camera control)"
+  },
+  "where": {
+    "ja": "場所",
+    "en": "Where"
+  },
+  "perk": {
+    "ja": "特典",
+    "en": "Perk"
+  },
+  "what": {
+    "ja": "内容",
+    "en": "What"
+  },
+  "read_record": {
+    "ja": "当日の写真を見る",
+    "en": "See photos & recap"
+  },
+  "photo_note": {
+    "ja": "自分が写っている写真を外してほしい場合は、「運営・連絡先」のページからお知らせください。",
+    "en": "If you appear in a photo and want it removed, let us know via the Organizers & Contact page."
+  },
+  "materials_h": {
+    "ja": "使った教材",
+    "en": "Materials"
+  },
+  "record_works_h": {
+    "ja": "この回の作品",
+    "en": "Projects from this session"
+  },
+  "back_list": {
+    "ja": "活動紹介へ戻る",
+    "en": "Back to activities"
+  },
+  "works_h": {
+    "ja": "参加者の作品",
+    "en": "Participant Projects"
+  },
+  "made_at": {
+    "ja": "作った回",
+    "en": "Made at"
+  },
+  "open_work": {
+    "ja": "作品を開く",
+    "en": "Open project"
+  },
+  "soon": {
+    "ja": "準備中",
+    "en": "Coming soon"
+  },
+  "program_h": {
+    "ja": "プログラムの仕組み",
+    "en": "How the Program Works"
+  },
+  "leads_h": {
+    "ja": "運営する学生",
+    "en": "Student Organizers"
+  },
+  "photo_soon": {
+    "ja": "写真は準備中",
+    "en": "Photo coming soon"
+  },
+  "contact_h": {
+    "ja": "連絡先・お知らせ",
+    "en": "Contact & Updates"
+  },
+  "c_line": {
+    "ja": "開催のお知らせを受け取る（LINEオープンチャット）",
+    "en": "Get session updates (LINE OpenChat)"
+  },
+  "c_form": {
+    "ja": "フォームで問い合わせる（Googleフォーム）",
+    "en": "Send an inquiry (Google Form)"
+  },
+  "c_mail": {
+    "ja": "メールで連絡する",
+    "en": "Contact by email"
+  },
+  "c_luma": {
+    "ja": "開催案内・参加登録（Luma）",
+    "en": "Sessions & registration (Luma)"
+  },
+  "c_openai": {
+    "ja": "OpenAI Student Collectiveとは（OpenAIのページ）",
+    "en": "About OpenAI Student Collective (OpenAI's page)"
+  },
+  "open": {
+    "ja": "開く",
+    "en": "Open"
+  },
+  "skip": {
+    "ja": "本文へ進む",
+    "en": "Skip to content"
+  },
+  "splash_skip": {
+    "ja": "演出をスキップして本文へ",
+    "en": "Skip intro to content"
+  },
+  "sources_foot": {
+    "ja": "地球の夜の光：NASA Earth Observatory（公有）｜地形：Natural Earth（公有）｜分子の立体構造：PubChem",
+    "en": "Night Earth: NASA Earth Observatory (Public Domain) · Land: Natural Earth (Public Domain) · 3D Molecules: PubChem"
+  },
+  "manifesto_label": {
+    "ja": "理念",
+    "en": "Manifesto"
+  },
+  "exhibit_more": {
+    "ja": "作品集でほかの制作例も見る",
+    "en": "See more examples in Projects"
+  },
+  "nav_foot_label": {
+    "ja": "サイト内のページ",
+    "en": "Site pages"
+  },
+  "mol_story": {
+    "ja": "作る流れを12/4の告知ページで見る",
+    "en": "See how it was made on the Dec 4 event page"
+  },
+  "see_events": {
+    "ja": "次回の開催案内を見る",
+    "en": "See the next session"
+  },
+  "c_academy": {
+    "ja": "ChatGPTの始め方（OpenAIの入門ページ）",
+    "en": "Getting started with ChatGPT (OpenAI's guide)"
+  },
+  "cd_label": {
+    "ja": "12月4日 18:30の開始まで",
+    "en": "Until we start on Dec 4, 18:30"
+  },
+  "cd_d": {
+    "ja": "日",
+    "en": "d"
+  },
+  "cd_h": {
+    "ja": "時間",
+    "en": "h"
+  },
+  "cd_m": {
+    "ja": "分",
+    "en": "m"
+  },
+  "cd_s": {
+    "ja": "秒",
+    "en": "s"
+  },
+  "cd_end_h": {
+    "ja": "12月4日（金）18:30、常盤台コミュニティハウスで開きます。",
+    "en": "Friday, Dec 4, 18:30 at Tokiwadai Community House."
+  },
+  "closing_welcome": {
+    "ja": "横国生なら誰でも歓迎です、ぜひご参加ください！",
+    "en": "Open to every YNU student—please join us!"
+  },
+  "notfound_title": {
+    "ja": "ページが見つかりません",
+    "en": "Page not found"
+  },
+  "notfound_home": {
+    "ja": "ホームへ",
+    "en": "Home (English)"
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "_readme": "サイトの中身はこのファイルだけにある。直したら python3 build.py を実行する。ja と en は同じ意味にそろえる。",
+  "replace": {
+    "_note": "あとで差し替える値。空のままだと画面には「準備中」と出る。",
+    "openchat_url": "https://line.me/ti/g2/sfUSc40kGvVEYMQ_76AP9i5wy8aLF6rWruat9A",
+    "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSetL4ik6TKuQJwvV3G-OksJKJhbcPZ6gYGKRhcgy-TpMYI8Ow/viewform",
+    "works_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSeSk6syK-FJn9-ayb9mFEOymARnavdn4sB5dukkpwf11bZh4Q/viewform",
+    "email": "miyawaki-sora-vb@ynu.jp"
+  },
+  "site": {
+    "base_url": "https://rasokiwayami.github.io/ynu-student-collective/",
+    "name": {
+      "ja": "OpenAI Student Collective 横浜国立大学",
+      "en": "OpenAI Student Collective at Yokohama National University"
+    },
+    "brand_a": "OpenAI Student Collective",
+    "brand_b": {
+      "ja": "横浜国立大学",
+      "en": "at Yokohama National University"
+    },
+    "share_description": {
+      "ja": "横浜国立大学の学生がAIでものを作るコミュニティ。{when}、締切ダッシュボード制作ワークショップとStudio Sessionを開催。参加無料・食事つき。ワークショップ参加者にChatGPT Plus 1か月無料コードを配布。",
+      "en": "Student-led AI builder community at Yokohama National University. {when} JST: Build a Deadline Dashboard workshop & Studio Session. Free admission and meal, with a free 1-month ChatGPT Plus code for workshop attendees."
+    },
+    "share_image": {
+      "file": "share.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": {
+        "ja": "夕暮れの横浜国立大学 常盤台キャンパスを上空から見た想像図。広場に光が届いている。",
+        "en": "An imagined aerial view of Yokohama National University's Tokiwadai campus at dusk, with a beam of light reaching the plaza."
+      }
+    },
+    "disclaimer": {
+      "ja": "横浜国立大学のCampus Leadが運営しています。OpenAIや大学の公式のページではありません。",
+      "en": "Run by the Campus Leads at Yokohama National University. This is not an official page of OpenAI or the university."
+    },
+    "links": {
+      "luma": "https://luma.com/openai-student-collective-yokohamauniversity",
+      "openai": "https://openai.com/ja-JP/student-collective/",
+      "molecule": "https://rasokiwayami.github.io/molecule-viewer/",
+      "academy": "https://openai.com/ja-JP/academy/getting-started/"
+    }
+  },
+  "pages": {
+    "home": {
+      "menu": {
+        "ja": "ホーム",
+        "en": "Home"
+      },
+      "heading": {
+        "ja": "OpenAI Student Collective 横浜国立大学",
+        "en": "OpenAI Student Collective at Yokohama National University"
+      }
+    },
+    "events": {
+      "menu": {
+        "ja": "開催案内",
+        "en": "Events"
+      },
+      "heading": {
+        "ja": "次回の開催と参加登録",
+        "en": "Next Session & Registration"
+      }
+    },
+    "archive": {
+      "menu": {
+        "ja": "活動紹介",
+        "en": "Activities"
+      },
+      "heading": {
+        "ja": "これまでの活動",
+        "en": "What We Have Done"
+      },
+      "lede": {
+        "ja": "学内で開いた回の写真と、当日にやったことです。",
+        "en": "Photos and short recaps of sessions held on campus."
+      }
+    },
+    "projects": {
+      "menu": {
+        "ja": "制作例",
+        "en": "Examples"
+      },
+      "heading": {
+        "ja": "その場で触れる制作例",
+        "en": "Interactive Examples You Can Try"
+      },
+      "lede": {
+        "ja": "運営の学生が、AIに日本語で頼んで作ったものです。このページの中で動かせます。",
+        "en": "Built by our student organizers by asking AI in plain language. You can try them on this page."
+      }
+    },
+    "about": {
+      "menu": {
+        "ja": "運営・連絡先",
+        "en": "Organizers & Contact"
+      },
+      "heading": {
+        "ja": "運営と連絡先",
+        "en": "Organizers & Contact"
+      },
+      "lede": {
+        "ja": "横浜国立大学の学部生2人が運営しています。OpenAIや大学の公式ページ・公式行事ではありません。",
+        "en": "Run by two undergraduates at Yokohama National University. This is not an official page or event of OpenAI or the university."
+      }
+    }
+  },
+  "vision": {
+    "_note": "理念ページ第3章の3段階。公式行事と読める書き方や、実績の数字は入れない。",
+    "arc": [
+      {
+        "verb": "LEARN",
+        "name": "WORKSHOP",
+        "what": {
+          "ja": "AIに手を動かさせる作り方を掴む",
+          "en": "Learn how to let AI build working tools"
+        }
+      },
+      {
+        "verb": "BUILD",
+        "name": "STUDIO SESSION",
+        "what": {
+          "ja": "頭の中の構想を一気に形にする",
+          "en": "Turn the idea in your head into reality"
+        }
+      },
+      {
+        "verb": "SHIP",
+        "name": "SHOWCASE",
+        "what": {
+          "ja": "作ったものを披露し、次の創造へつなぐ",
+          "en": "Show what you built and spark the next idea"
+        }
+      }
+    ]
+  },
+  "manifesto": {
+    "_note": "入口ページ（/）の文言。理念と、このサイトの作り方（最後の章）を書き、日時・会場・持ち物などの案内は開催案内（events/）に置く。章の heading を配列にすると、要素の切れ目でだけ改行する。body は1要素が1段落で、1章に1〜2段落まで。lead は展示（exhibit）の前に出す1文。このサイトの作り方の章は必ず最後に置く。決まっていない事実は書かない。",
+    "eyebrow": "OPENAI STUDENT COLLECTIVE",
+    "splash": {
+      "ja": "知能がひらく時代に、作る側へ。",
+      "en": "BUILD IN THE AGE OF AGI"
+    },
+    "splash_sub": "YOKOHAMA NATIONAL UNIVERSITY",
+    "read": {
+      "ja": "理念を読む",
+      "en": "Read the manifesto"
+    },
+    "chapters": [
+      {
+        "kicker": {
+          "ja": "知能がインフラになる時代",
+          "en": "Intelligence as universal infrastructure"
+        },
+        "heading": {
+          "ja": [
+            "頭の中で描いたものが、",
+            "そのまま現実になる",
+            "時代が始まっている。"
+          ],
+          "en": "An era has begun where anything clear in your mind can become real."
+        },
+        "body": {
+          "ja": [
+            "これまで「何を作りたいか」が明確にあっても、実装の壁がそれを阻んでいました。知能が電気やインターネットのようなインフラへと変わるいま、作りたいものの像さえ頭の中にあれば、誰もが自分の手で動くソフトウェアや研究ツールを生み出せる時代へ入っています。"
+          ],
+          "en": [
+            "Until now, even when you knew clearly what you wanted to make, the wall of implementation stood in the way. As intelligence becomes universal infrastructure like electricity or the internet, anyone with a clear picture in their mind can bring working software and research tools to life with their own hands."
+          ]
+        }
+      },
+      {
+        "kicker": {
+          "ja": "答えを聞く使い方から、必要なものを自分で作る使い方へ",
+          "en": "From receiving text to building working tools yourself"
+        },
+        "heading": {
+          "ja": [
+            "文章が返ってくるAIから、",
+            "動くものが出来上がるAIへ。"
+          ],
+          "en": "From AI that returns text to AI that builds working things."
+        },
+        "body": {
+          "ja": [
+            "いま触ったのは「てのひら分子」というWebアプリです。横浜国立大学のCampus Leadが、AIに手を動かさせてほぼ一発・約15分で組み上げました。",
+            "質問して文章を返してもらうだけでなく、AIに設計から実装まで自動で走らせる使い方を身につければ、脳内で「何を作るか」が明確になっているだけで、専門外の領域でも必要なツールやプロダクトをその場で生み出せます。"
+          ],
+          "en": [
+            "What you just touched is Palm Molecule—a web app built in roughly 15 minutes in nearly a single run by a YNU Campus Lead letting AI do the hands-on building.",
+            "Once you go beyond asking for text replies and let AI run autonomously from design through implementation, having a clear picture in your mind of what to build is enough to create the tools and products you need on the spot—even outside your major."
+          ]
+        },
+        "exhibit": "molecule",
+        "lead": {
+          "ja": "まず、下の立体分子ビューアを触ってみてください。",
+          "en": "First, try spinning the 3D molecular viewer below."
+        }
+      },
+      {
+        "kicker": {
+          "ja": "1つのキャンパスから、次の時代へ",
+          "en": "From one campus to the next era"
+        },
+        "heading": {
+          "ja": [
+            "学部を超え、",
+            "やがて大学を超えて、",
+            "自ら作る学生たちの",
+            "文化をつくる。"
+          ],
+          "en": "Across faculties and across universities—building a culture of students who create."
+        },
+        "body": {
+          "ja": [
+            "欲しい仕組みを自分の手で即座に作れるようになれば、日々の授業も、研究も、新しい挑戦も桁違いに加速します。理系も文系も関係ありません（イベントを主催するCampus Leadの2人は、理工学部と経営学部の学生です）。この未来の当たり前を、まず横浜国立大学から広げています。"
+          ],
+          "en": [
+            "When you can build whatever tool you need right away, coursework, research, and ambitious projects accelerate on a completely new scale. Major does not matter (the two Campus Leads organizing these events are students in engineering science and business administration). Starting here at Yokohama National University, we are growing this future standard together."
+          ]
+        },
+        "arc": true
+      },
+      {
+        "kicker": {
+          "ja": "このサイトの舞台裏",
+          "en": "How this site was built"
+        },
+        "heading": {
+          "ja": [
+            "このサイト自体も、",
+            "AIに手を動かさせて",
+            "作られています。"
+          ],
+          "en": "This entire site was built by letting AI do the hands-on work."
+        },
+        "body": {
+          "ja": [
+            "冒頭の太平洋を越える映像から、3D分子ビューア、ページ全体の設計とコードまで、すべて「何を作るか」を明確に描き、AIを自律的に走らせて形にしました。ワークショップとStudio Sessionでは、まさにこの『必要なものを自分で作りきる力』をその場で一緒に身につけます。"
+          ],
+          "en": [
+            "For everything from the trans-Pacific opening film and the 3D molecular viewer to the design and code of each page, we first set out what we wanted to make, then let AI build it. At the Workshop and Studio Session, we’ll practice building the tools we need ourselves."
+          ]
+        },
+        "built_label": {
+          "ja": "AIとの対話で作ったもの。選ぶと映像が流れます",
+          "en": "Built through dialogue with AI. Select one to play its film"
+        },
+        "built": [
+          {
+            "what": {
+              "ja": "このページの冒頭の映像",
+              "en": "The opening film on this page"
+            },
+            "video": "built-film"
+          },
+          {
+            "what": {
+              "ja": "てのひら分子",
+              "en": "Palm Molecule"
+            },
+            "video": "built-molecule"
+          }
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "_note": "入口ページ（/）冒頭の映像が終わったあとに出す画面。再生中は文字を出さない。初めて来た人が最初に読む文なので、だれの集まりで何をするかを先に書く。register の {md} は home: true の回の日付に置き換わる。",
+    "final": {
+      "title": {
+        "ja": [
+          "OpenAI Student Collective",
+          "in 横浜国立大学"
+        ],
+        "en": [
+          "OpenAI Student Collective",
+          "in Yokohama National University"
+        ]
+      },
+      "body": {
+        "ja": "ChatGPTとCodexの使い方を、その場で一緒に作りながら学ぶ、学生主催のイベントです。AIに慣れていない人も、プログラミング未経験の人も参加できます。",
+        "en": "A student-run event where we learn ChatGPT and Codex by building things together on the spot. You are welcome even if you are new to AI or have never programmed."
+      },
+      "perk": {
+        "ja": "ChatGPT Plusが無料でもらえます。",
+        "en": "Participants receive ChatGPT Plus for free."
+      },
+      "register": {
+        "ja": "{md}のワークショップに参加登録する",
+        "en": "Register for the {md} workshop"
+      },
+      "details": {
+        "ja": "日時・場所・持ち物を見る",
+        "en": "Date, place, and what to bring"
+      }
+    },
+    "pause": {
+      "ja": "停止",
+      "en": "Pause"
+    },
+    "play": {
+      "ja": "再生",
+      "en": "Play"
+    },
+    "replay": {
+      "ja": "もう一度再生",
+      "en": "Replay"
+    }
+  },
+  "showcase": {
+    "molecule": {
+      "tag": {
+        "ja": "指で回して試す",
+        "en": "Touch and Rotate"
+      },
+      "title": {
+        "ja": "てのひら分子",
+        "en": "Palm Molecule"
+      },
+      "maker": {
+        "ja": "横浜国立大学のCampus Leadが、AIに手を動かさせてほぼ一発・約15分で組み上げました。立体構造のデータはPubChemのものです。",
+        "en": "Built in roughly 15 minutes in nearly a single run by a YNU Campus Lead letting AI do the hands-on building. 3D structure data comes from PubChem."
+      },
+      "desc": {
+        "ja": "下の分子名を選んで「触って回す」を押すと、この枠の中で立体模型を回せます。",
+        "en": "Pick a molecule below and tap “Touch to rotate” to spin the 3D model inside this frame."
+      },
+      "url": "https://rasokiwayami.github.io/molecule-viewer/",
+      "story_url": "https://rasokiwayami.github.io/ynu-collective/"
+    },
+    "todoku": {
+      "title": {
+        "ja": "ToDoku",
+        "en": "ToDoku"
+      },
+      "desc": {
+        "ja": "授業の課題と締切を1つの画面にまとめるアプリです。実装の大半は、AIエージェントが実装と検査を自動で繰り返す仕組みで進めました。",
+        "en": "An app that gathers course assignments and deadlines into one screen. Most of the implementation was done by a loop in which AI agents implement and test automatically."
+      },
+      "video": "todoku-use.mp4",
+      "poster": "todoku-student.png",
+      "hook": {
+        "ja": "Googleの開発者イベント「DevFest」のハッカソンで、事前審査の上位約20チームに選ばれました。",
+        "en": "Selected among the top 20 or so teams in pre-screening at the hackathon of DevFest, Google’s developer event."
+      }
+    }
+  },
+  "events": [
+    {
+      "_note": "state は set（決定）か plan（調整中）。終わった回は records に移す。home: true の回が、入口ページの登録ボタンと開催案内の先頭に出る。name は、開催案内の登録欄に題として大きく出す回の名前（state が set の回に書く）。",
+      "state": "set",
+      "home": true,
+      "date": "2026-12-04",
+      "start": "18:30",
+      "end": "19:30",
+      "name": {
+        "ja": "第2回ワークショップ",
+        "en": "Workshop 2"
+      },
+      "kind": {
+        "ja": "ワークショップ",
+        "en": "Workshop"
+      },
+      "short": {
+        "ja": "ワークショップ",
+        "en": "Workshop"
+      },
+      "title": {
+        "ja": "締切のダッシュボードを作る",
+        "en": "Build a Deadline Dashboard"
+      },
+      "what": {
+        "ja": "ChatGPTとCodexを使い、授業の課題と締切を1画面にまとめるページを一緒に作ります。",
+        "en": "Using ChatGPT and Codex, we build a single page together to track your course assignments and deadlines."
+      },
+      "where": {
+        "ja": "横浜市常盤台コミュニティハウス",
+        "en": "Tokiwadai Community House, Yokohama (横浜市常盤台コミュニティハウス)"
+      },
+      "bring": {
+        "ja": "ノートPC（MacまたはWindows）。事前にChatGPTのデスクトップアプリを入れておいてください。",
+        "en": "A laptop (Mac or Windows) with the ChatGPT desktop app installed beforehand."
+      },
+      "perk": {
+        "ja": "参加者にChatGPT Plusの1か月無料コードを配ります。すでにPlusを使っている人も受け取れます。無料期間のあとは、解約しないと有料プランに切り替わります。",
+        "en": "Attendees receive a 1-month free ChatGPT Plus code. Current Plus users can also redeem it. After the free month, it renews as a paid plan unless you cancel."
+      },
+      "food": {
+        "ja": "無料（会場で食事が出ます）",
+        "en": "Free (meal provided at the venue)"
+      },
+      "url": "https://luma.com/kcafukio",
+      "poster": {
+        "file": "poster-2026-12-04.jpg",
+        "size": [1102, 1427],
+        "alt": {
+          "ja": "12月4日（金）18:30–20:30、常盤台コミュニティハウス 集会室1・2で開くChatGPT体験ワークショップのポスター。課題や予定の締切をまとめて確認できるアプリを作る。参加無料・食事あり、ChatGPT Plus 1か月無料。18:30からワークショップ、19:30からStudio Session。",
+          "en": "Poster for the ChatGPT hands-on workshop on Friday, Dec 4, 18:30–20:30 at Tokiwadai Community House, rooms 1 and 2. We build an app that gathers assignment deadlines. Free, meal provided, one month of ChatGPT Plus free. Workshop from 18:30, Studio Session from 19:30."
+        }
+      }
+    },
+    {
+      "state": "set",
+      "date": "2026-12-04",
+      "start": "19:30",
+      "end": "20:30",
+      "name": {
+        "ja": "第1回 Studio Session",
+        "en": "Studio Session 1"
+      },
+      "kind": {
+        "ja": "Studio Session",
+        "en": "Studio Session"
+      },
+      "title": {
+        "ja": "自分の作りたいものを作る作業会",
+        "en": "Open Work Session: Build What You Want"
+      },
+      "short": {
+        "ja": "作業会",
+        "en": "Studio Session"
+      },
+      "what": {
+        "ja": "前の回に続けて同じ会場で開きます。各自が作りたいものを作り、分からないところはその場で質問できます。",
+        "en": "Held right after the workshop in the same room. Work on whatever you want to build, and ask questions on the spot."
+      },
+      "where": {
+        "ja": "横浜市常盤台コミュニティハウス",
+        "en": "Tokiwadai Community House, Yokohama (横浜市常盤台コミュニティハウス)"
+      },
+      "bring": {
+        "ja": "ノートPC（MacまたはWindows）。事前にChatGPTのデスクトップアプリを入れておいてください。",
+        "en": "A laptop (Mac or Windows) with the ChatGPT desktop app installed beforehand."
+      },
+      "food": {
+        "ja": "無料（会場で食事が出ます）",
+        "en": "Free (meal provided at the venue)"
+      },
+      "url": "https://luma.com/z8uvg595"
+    },
+    {
+      "state": "plan",
+      "title": {
+        "ja": "第3回・第4回ワークショップ",
+        "en": "Workshops 3 and 4"
+      },
+      "note": {
+        "ja": "日程を調整中です。決まったらLumaに載せます。",
+        "en": "Dates are being arranged. We will post them on Luma once decided."
+      }
+    },
+    {
+      "state": "plan",
+      "title": {
+        "ja": "Showcase（作ったものの発表会）",
+        "en": "Showcase (participants present what they made)"
+      },
+      "note": {
+        "ja": "日程を調整中です。決まったらLumaに載せます。",
+        "en": "The date is being arranged. We will post it on Luma once decided."
+      }
+    }
+  ],
+  "records": [
+    {
+      "_note": "新しい回を上に足す。slug は URL になる（archive/<slug>/）。photos は assets/photos/ に置いたファイル名。",
+      "slug": "2026-10-22",
+      "date": "2026-10-22",
+      "title": {
+        "ja": "第1回ワークショップ",
+        "en": "Workshop 1"
+      },
+      "where": {
+        "ja": "横浜国立大学",
+        "en": "Yokohama National University"
+      },
+      "body": {
+        "ja": "ChatGPTの使い方を紹介し、会場で一緒に作ってみた回です。",
+        "en": "We introduced how to use ChatGPT and built things together at the venue."
+      },
+      "photos": [
+        {
+          "file": "session1-room.jpg",
+          "alt": {
+            "ja": "第1回ワークショップで、運営メンバーの学生がスクリーンの前で話している様子",
+            "en": "A student organizer speaking in front of the screen at Workshop 1"
+          }
+        },
+        {
+          "file": "session1-talk.jpg",
+          "alt": {
+            "ja": "第1回ワークショップで、運営メンバーの学生が演台でマイクを持って説明している様子",
+            "en": "A student organizer explaining with a microphone at the podium at Workshop 1"
+          }
+        }
+      ],
+      "materials": []
+    }
+  ],
+  "works": [],
+  "_works_example": {
+    "_note": "作品を載せるときは、この形を works に足す。image は assets/works/ に置いたファイル名。record は作った回の slug。",
+    "title": {
+      "ja": "題名",
+      "en": "Title"
+    },
+    "image": "example.png",
+    "url": "https://example.com/",
+    "maker": {
+      "ja": "作った人の表示",
+      "en": "Maker"
+    },
+    "note": {
+      "ja": "一言",
+      "en": "A short note"
+    },
+    "record": "2026-10-22"
+  },
+  "leads": [
+    {
+      "_note": "photo は assets/photos/ のファイル名、photo_size は画像の幅と高さ。photo が空なら灰色の枠と「写真は準備中」が出る。",
+      "name": {
+        "ja": "宮脇 蒼空（みやわき そら）",
+        "en": "Sora Miyawaki"
+      },
+      "affiliation": {
+        "ja": "理工学部 数物・電子情報系学科 物理工学EP 1年",
+        "en": "1st year, Physics and Applied Physics Program, Department of Mathematics, Physics, Electrical Engineering and Computer Science, College of Engineering Science"
+      },
+      "photo": "lead-sora.jpg",
+      "photo_size": [512, 512]
+    },
+    {
+      "name": {
+        "ja": "峯野 斗翔（みねの とわ）",
+        "en": "Towa Mineno"
+      },
+      "affiliation": {
+        "ja": "経営学部 1年",
+        "en": "1st year, College of Business Administration"
+      },
+      "photo": "lead-towa.jpg",
+      "photo_size": [600, 600]
+    }
+  ],
+  "about": {
+    "program": {
+      "ja": "OpenAI Student Collectiveは、OpenAIが大学ごとに学生のCampus Leadを選ぶプログラムです。下の2人が企画・運営し、ChatGPTとCodexで一緒に作る会を開いています。",
+      "en": "OpenAI Student Collective is a program in which OpenAI selects student Campus Leads at each university. The two students below plan and run sessions where we build things together with ChatGPT and Codex."
+    },
+    "contact": {
+      "ja": "質問や写真の削除の希望は、メールかフォームで受け付けます。開催のお知らせはLINEオープンチャットに出します。",
+      "en": "Send questions or photo removal requests by email or the form. Session updates are posted on LINE OpenChat."
+    }
+  }
+}

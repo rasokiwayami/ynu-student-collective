@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hero.js の確認</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #040508; color: #f4f1ea; font: 12px ui-monospace, Menlo, monospace; }
+    #stage { position: fixed; inset: 0; }
+    .controls { position: fixed; left: 16px; bottom: 16px; z-index: 2; display: flex; gap: 12px; align-items: center; padding: 8px 12px; background: rgba(4, 5, 8, 0.7); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .controls input { width: min(46vw, 420px); }
+    .controls button { font: inherit; color: inherit; background: none; border: 1px solid rgba(255, 255, 255, 0.3); padding: 4px 10px; }
+    .bare .controls { display: none; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="controls">
+    <label for="u">u</label>
+    <input id="u" type="range" min="0" max="1" step="0.001" value="0">
+    <output id="out">0.000</output>
+    <button id="play" type="button">PLAY</button>
+  </div>
+  <script type="module">
+    // ?u=0.4 でその時点の画面、?bare=1 で操作欄なし、?paused=1 で静止（画面写真用）。
+    import { mountHero, TIMELINE } from "./hero.js";
+
+    const q = new URLSearchParams(location.search);
+    const slider = document.querySelector("#u");
+    const out = document.querySelector("#out");
+    const play = document.querySelector("#play");
+    if (q.has("bare")) document.body.classList.add("bare");
+    const hero = mountHero(document.querySelector("#stage"), { paused: q.has("paused") });
+
+    let u = Number(q.get("u")) || 0;
+    // 再生は hero.js の時間割（幕ごとに速さが違う）に合わせる
+    const END = TIMELINE[TIMELINE.length - 1][1];
+    const uAt = (sec) => { for (const [t0, t1, u0, u1] of TIMELINE) if (sec <= t1) return u0 + ((sec - t0) / (t1 - t0)) * (u1 - u0); return 1; };
+    let t = 0;
+    let playing = false;
+    let prev = 0;
+    function show() {
+      slider.value = String(u);
+      out.textContent = u.toFixed(3);
+      hero.setJourney(u);
+      hero.setDawn(Math.max(0, (u - 0.9) / 0.1));
+    }
+    function tick(now) {
+      if (!playing) return;
+      t = Math.min(END, t + (now - prev) / 1000);
+      u = uAt(t);
+      prev = now;
+      if (u >= 1) playing = false;
+      show();
+      play.textContent = playing ? "PAUSE" : "PLAY";
+      if (playing) requestAnimationFrame(tick);
+    }
+    slider.addEventListener("input", () => {
+      u = Number(slider.value);
+      show();
+    });
+    play.addEventListener("click", () => {
+      playing = !playing;
+      if (playing && u >= 1) { u = 0; t = 0; }
+      prev = performance.now();
+      play.textContent = playing ? "PAUSE" : "PLAY";
+      if (playing) requestAnimationFrame(tick);
+    });
+    show();
+    // ?play=1 で開いた直後に再生する
+    if (q.has("play")) setTimeout(() => play.click(), 600);
+  </script>
+</body>
+</html>
