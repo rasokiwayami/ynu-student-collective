@@ -11,85 +11,8 @@ window.__site = true;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ?static=1 は画面写真と点検用。動きを減らす設定と同じく、冒頭は着弾後の完成画面、紙面は全表示で止める。
 const still = calm || Boolean(window.__siteOff) || /[?&]static=1/.test(location.search);
-// 冒頭アイキャッチ（スプラッシュ）が閉じたら解決する。出ないページでは最初から解決済み。
+// 冒頭アイキャッチ（スプラッシュ）は無効化済み（常時即表示）。
 let splashDone = Promise.resolve();
-
-// --- 0. 冒頭アイキャッチ（明暗境界スリット）。has-splash は <head> のインラインscriptが付ける ---
-{
-  const root = document.documentElement;
-  const splash = document.querySelector('[data-splash]');
-  if (splash && root.classList.contains('has-splash')) {
-    let opticsHandle = null;
-    let closed = false;
-    let openTimer = 0;
-    let closeTimer = 0;
-    let markDone;
-    splashDone = new Promise((r) => (markDone = r));
-
-    const cleanup = () => {
-      if (closed) return;
-      closed = true;
-      markDone();
-      clearTimeout(openTimer);
-      clearTimeout(closeTimer);
-      removeEventListener('keydown', onKey);
-      root.classList.remove('has-splash', 'splash-open', 'splash-cut');
-      splash.hidden = true;
-      try {
-        opticsHandle?.destroy?.();
-      } catch {}
-      opticsHandle = null;
-    };
-    const open = (closeAfter) => {
-      if (closed) return;
-      root.classList.add('splash-open');
-      clearTimeout(openTimer);
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(cleanup, closeAfter);
-    };
-    const skip = () => open(500);
-    function onKey(e) {
-      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') return;
-      e.preventDefault();
-      skip();
-    }
-
-    // moduleの実行が遅れた分は、CSS側（splash-guardの経過時間）に合わせて前倒しする
-    let elapsed = 0;
-    try {
-      elapsed = Number(splash.getAnimations?.()[0]?.currentTime) || 0;
-    } catch {}
-    // ページを切り替えたときのアイキャッチ（splash-cut）は、行き先の名前だけを短く見せる
-    const cut = root.classList.contains('splash-cut');
-    openTimer = setTimeout(() => open(cut ? 420 : 580), Math.max(0, (cut ? 420 : 820) - elapsed));
-    splash.addEventListener('click', skip);
-    addEventListener('keydown', onKey);
-
-    const canvas = splash.querySelector('.splash-optics');
-    if (canvas && splash.dataset.optics) {
-      import(new URL(splash.dataset.optics, document.baseURI).href)
-        .then((m) => m.runSplashOptics(canvas, { duration: 1280 }))
-        .then((h) => {
-          if (closed) h?.destroy?.();
-          else opticsHandle = h;
-        })
-        .catch(() => {});
-    }
-  }
-}
-
-// サイト内の別のページへ移るときは、次のページの冒頭で短いアイキャッチを挟む
-if (!calm) {
-  addEventListener('click', (ev) => {
-    const a = ev.target.closest?.('a[href]');
-    if (!a || a.target === '_blank' || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
-    const to = new URL(a.href, location.href);
-    if (to.origin !== location.origin || to.pathname === location.pathname) return;
-    try {
-      sessionStorage.setItem('ynu-osc:cut', '1');
-    } catch {}
-  });
-}
 
 // --- 1. 要素の出現 ---
 const items = document.querySelectorAll('.reveal');
@@ -141,8 +64,8 @@ const ACTS = [
 const JOURNEY_END = ACTS[ACTS.length - 1][1];
 const journeyLine = journey?.querySelector('[data-journey-line]');
 const journeyToggle = journey?.querySelector('[data-journey-toggle]');
-// ほかのページから戻ってきたとき（splash-cut）は映像を繰り返さず、最後の画面を出す
-let journeyT = still || document.documentElement.classList.contains('splash-cut') ? JOURNEY_END : 0;
+// 常用サイトとして即座に本文と案内を見せるため、既定で最後の画面から表示する（希望者は再生ボタンで見られる）
+let journeyT = JOURNEY_END;
 let journeyPlaying = false;
 let journeyFrame = 0;
 let journeyPrev = 0;
@@ -338,20 +261,7 @@ if (art && art.dataset.src) {
     .catch(() => {});
 }
 
-// スプラッシュが閉じ、映像の準備ができてから0.8秒後に、3幕を最初から自動で再生する。
-// それまでに本人が再生を始めていたら、そちらを優先する。
-if (journey && !still) {
-  Promise.all([splashDone, heroReady]).then(() =>
-    setTimeout(() => {
-      if (journeyT !== 0 || journeyPlaying) return;
-      // 映像の部品を読み込めなかったときは、黒い画面を見せずに最後の画面を出す
-      if (!heroHandle) {
-        journeyT = JOURNEY_END;
-        renderJourney();
-      } else playJourney(0);
-    }, 800),
-  );
-}
+// 冒頭映像は自動再生しない（常用サイトとして即座に本文と案内を見せる。再生ボタンからの手動再生は可能）。
 
 if (crown && crown.dataset.src) {
   const srcUrl = new URL(crown.dataset.src, document.baseURI).href;

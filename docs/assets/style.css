@@ -2356,3 +2356,21 @@ html[lang="en"] .tabbar a {
   text-wrap: balance;
   padding-inline: 4px;
 }
+
+/* ポスターができるまでの代わり：何を・どこで・特典を、ポスターと同じ幅の紙に文字で置く */
+.poster-text {
+  width: 100%;
+  max-width: 540px;
+  margin: 0;
+  padding: clamp(24px, 4vw, 44px);
+  display: grid;
+  gap: 6px 0;
+  background: #fffdf8;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgba(18, 17, 16, 0.1),
+    0 24px 44px -26px rgba(60, 30, 10, 0.42);
+}
+.poster-text dt { color: var(--accent); font-size: 0.85em; margin-top: 14px; }
+.poster-text dt:first-child { margin-top: 0; }
+.poster-text dd { margin: 0; line-height: 1.75; }

@@ -66,10 +66,13 @@ def nav_links(p, key, keys, label="menu", fold=False):
 
 def share_meta(p, title):
     ev = home_day_events()[0]
-    day = date.fromisoformat(ev["date"])
-    md, wd = p.day(ev["date"], big=True)
-    when = f"{day.month}月{day.day}日（{wd}） {ev['start']}" if p.lang == "ja" else f"{wd} {md}, {ev['start']}"
-    description = e(SITE["share_description"][p.lang].format(when=when))
+    if ev.get("date") and ev.get("start"):
+        day = date.fromisoformat(ev["date"])
+        md, wd = p.day(ev["date"], big=True)
+        when = f"{day.month}月{day.day}日（{wd}） {ev['start']}" if p.lang == "ja" else f"{wd} {md}, {ev['start']}"
+        description = e(SITE["share_description"][p.lang].format(when=when))
+    else:
+        description = e(SITE["share_description"][p.lang])
     image = SITE["share_image"]
     return f'''<meta name="description" content="{description}">
 <meta property="og:title" content="{title}">
@@ -95,7 +98,7 @@ def layout(p, key, title, main):
     full_title = p.t(SITE["name"]) if key == "home" and not title else f'{title}｜{p.t(SITE["name"])}'
     foot_links = "".join(
         f"<li><a {ext(url)}>{p.ui(u)}</a></li>"
-        for url, u in [(SITE["links"]["luma"], "c_luma"), (REP["openchat_url"], "c_line"), (SITE["links"]["openai"], "c_openai")] if url
+        for url, u in [(SITE["links"]["luma"], "c_luma"), (REP["openchat_url"], "c_line"), (REP["form_url"], "c_form"), (SITE["links"]["openai"], "c_openai")] if url
     )
     src_credit = f'<p class="foot-sources">{p.ui("sources_foot")}</p>' if key == "home" else ""
     # ホームは、冒頭の映像の部品と画を、スクリプトが要求するより先に取りに行く（再生は画がそろってから始まる）。
@@ -121,21 +124,10 @@ def layout(p, key, title, main):
 <link rel="alternate" hreflang="ja" href="{base}{p.path}">
 <link rel="alternate" hreflang="en" href="{base}en/{p.path}">
 <link rel="stylesheet" href="{p.asset("assets/style.css")}">{preloads}
-<script>document.documentElement.classList.add("js");document.documentElement.classList.add("journey");setTimeout(function(){{if(!window.__site){{window.__siteOff=1;document.documentElement.classList.remove("js","journey","journey-static","has-splash","splash-cut")}}}},6000);if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]static=1/.test(location.search))document.documentElement.classList.add("journey-static");(function(){{try{{var q=location.search.includes("splash=1"),k="ynu-osc:splash",n=performance.getEntriesByType?.("navigation")?.[0];if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("ynu-osc:cut")){{sessionStorage.removeItem("ynu-osc:cut");document.documentElement.classList.add("has-splash","splash-cut");return}}if(navigator.webdriver&&!q)return;if(!sessionStorage.getItem(k)||(n&&n.type==="reload")||q){{document.documentElement.classList.add("has-splash");sessionStorage.setItem(k,"1")}}}}catch(e){{}}}})()</script>
+<script>document.documentElement.classList.add("js","journey","journey-static");setTimeout(function(){{if(!window.__site){{window.__siteOff=1;document.documentElement.classList.remove("js","journey","journey-static")}}}},6000);</script>
 <script type="module" src="{p.asset("assets/site.js")}"></script>
 </head>
 <body class="page-{key}">
-<div class="splash" data-splash data-optics="{p.asset("hero/splash.js")}" role="button" tabindex="0" aria-label="{p.ui("splash_skip")}">
-<div class="splash-shutter splash-top" aria-hidden="true"></div>
-<div class="splash-shutter splash-bot" aria-hidden="true"></div>
-<canvas class="splash-optics" aria-hidden="true"></canvas>
-<div class="splash-lockup" aria-hidden="true">
-<span class="splash-coord">{e(M["eyebrow"])}</span>
-<span class="splash-brand">{p.t(M["splash"])}</span>
-<span class="splash-page">{p.t(PAGES[key]["menu"])}</span>
-<span class="splash-sub">{e(M["splash_sub"])}</span>
-</div>
-</div>
 <a class="skip" href="#main">{p.ui("skip")}</a>
 <header class="head">
 <div class="head-crown" data-horizon data-src="{p.asset("hero/horizon.js")}" aria-hidden="true"></div>
@@ -169,12 +161,16 @@ def layout(p, key, title, main):
 def home_day_events():
     """大きく出す回と、同じ日に続けて開く回。登録ページは回ごとに別。"""
     ev = next(x for x in D["events"] if x.get("home"))
-    return [ev] + [x for x in D["events"] if x["state"] == "set" and x is not ev and x["date"] == ev["date"]]
+    if not ev.get("date"):
+        return [ev]
+    return [ev] + [x for x in D["events"] if x["state"] == "set" and x is not ev and x.get("date") == ev["date"]]
 
 
 def big_countdown(p):
-    """開始までの残りを、日・時間・分・秒（100分の1秒まで）で刻む。開始後は site.js が隠す。"""
+    """開始までの残りを、日・時間・分・秒（100分の1秒まで）で刻む。日時未確定の回では出さない。"""
     ev = home_day_events()[0]
+    if not (ev.get("date") and ev.get("start")):
+        return ""
     cell = lambda k, unit, w=2: f'<span class="cd-cell"><b data-cd="{k}">{"0" * w}</b><i>{p.ui(unit)}</i></span>'
     return (
         f'<div class="cd" data-cd-start="{ev["date"]}T{ev["start"]}:00+09:00" role="timer" aria-label="{p.ui("cd_label")}" hidden>'
@@ -185,7 +181,16 @@ def big_countdown(p):
 
 
 def register_label(p, ev):
+    if ev.get("cta"):
+        return p.t(ev["cta"])
     return e(UI["register_at"][p.lang].format(time=ev["start"], name=ev["short"][p.lang]))
+
+
+def home_register_label(p, ev):
+    tmpl = D["journey"]["final"]["register"][p.lang]
+    if "{md}" in tmpl and ev.get("date"):
+        return e(tmpl.format(md=p.day(ev["date"], big=True)[0]))
+    return e(tmpl)
 
 
 def page_top(above, h1, lede=""):
@@ -297,6 +302,15 @@ def arc_block(p):
 
 
 def event_poster(p, ev, lazy=False):
+    poster = ev.get("poster")
+    if not poster:
+        # ポスターができるまでは、ポスターが伝える内容（何を・どこで・特典）を文字で出す
+        rows = [(p.ui("what"), p.t(ev["title"]) + "。" + p.t(ev["what"]) if p.lang == "ja" else p.t(ev["title"]) + ". " + p.t(ev["what"])),
+                (p.ui("where"), p.t(ev["where"]))]
+        if ev.get("perk"):
+            rows.append((p.ui("perk"), p.t(ev["perk"])))
+        items = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+        return f'<dl class="poster-text">{items}</dl>'
     poster = ev["poster"]
     width, height = poster["size"]
     loading = ' loading="lazy"' if lazy else ""
@@ -375,7 +389,7 @@ def chapter(p, i, ch):
 def closing(p):
     """入口ページの最後。次の回の日時・残り時間・登録と、運営の2人・ポスターを並べる。"""
     ev = home_day_events()[0]
-    register = e(D["journey"]["final"]["register"][p.lang].format(md=p.day(ev["date"], big=True)[0]))
+    register = home_register_label(p, ev)
     return f'''<section class="closing-world"><div class="wrap closing" data-scroll-sync>
 <h2 class="closing-h">{p.ui("cd_end_h")}</h2>
 <div class="closing-details">
@@ -399,7 +413,7 @@ def home(lang):
     J = D["journey"]
     F = J["final"]
     ev = home_day_events()[0]
-    register = e(F["register"][lang].format(md=p.day(ev["date"], big=True)[0]))
+    register = home_register_label(p, ev)
     # 映像の再生中は文字を出さない。終わってから、だれの集まりかと次の回への入口だけを出す
     hero = f'''<section class="eyecatch" data-eyecatch data-journey>
 <div class="eyecatch-stage" data-hero data-src="{p.asset("hero/hero.js")}" data-tex="{p.asset("assets/media/earth-blackmarble.jpg")}" aria-hidden="true"></div>
@@ -414,8 +428,6 @@ def home(lang):
 </div>
 </div>
 <div class="eyecatch-bar">
-<div class="bar-line" aria-hidden="true"><i data-journey-line></i></div>
-<button type="button" class="bar-toggle" data-journey-toggle data-label-pause="{p.t(J["pause"])}" data-label-play="{p.t(J["play"])}" data-label-replay="{p.t(J["replay"])}">{p.t(J["replay"])}</button>
 <a class="scroll-cue" href="#manifesto"><span class="cue-t">{p.t(M["read"])}</span><i aria-hidden="true">↓</i></a>
 </div>
 </div>
@@ -440,7 +452,7 @@ def day_names(p, day):
 
 
 def events(lang):
-    """次の開催日のポスターと、回の名前・残り時間・回ごとの登録ボタンを出す。日時・場所・特典はポスターが伝える。"""
+    """次の開催日のポスターと、回の名前・残り時間・回ごとの登録ボタン、今後の予定・案内リンクを出す。"""
     p = Page(lang, PATHS["events"])
     day = home_day_events()
     buttons = "".join(f'<a class="btn" {ext(ev["url"])}>{register_label(p, ev)}</a>' for ev in day)
@@ -448,7 +460,13 @@ def events(lang):
 {event_poster(p, day[0])}
 <div class="poster-go">{day_names(p, day)}{big_countdown(p)}{buttons}</div>
 </div>'''
-    main = pagehead(p, "events") + paper(block(body))
+    plans = [x for x in D["events"] if x["state"] == "plan" and x not in day]
+    plan_sec = ""
+    if plans:
+        items = "".join(f'<dt>{p.t(x["title"])}</dt><dd>{p.t(x["note"])}</dd>' for x in plans)
+        plan_sec = section(p.ui("upcoming_h"), f'<dl class="poster-text reveal">{items}</dl>', num="01")
+    contact_sec = section(p.ui("contact_h"), channels(p, ["line", "form", "luma"]), num="02" if plans else "01")
+    main = pagehead(p, "events") + paper(block(body) + plan_sec + contact_sec)
     return p, layout(p, "events", p.t(PAGES["events"]["heading"]), main)
 
 

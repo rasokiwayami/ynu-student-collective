@@ -19,8 +19,8 @@
       "en": "at Yokohama National University"
     },
     "share_description": {
-      "ja": "横浜国立大学の学生がAIでものを作るコミュニティ。{when}、締切ダッシュボード制作ワークショップとStudio Sessionを開催。参加無料・食事つき。ワークショップ参加者にChatGPT Plus 1か月無料コードを配布。",
-      "en": "Student-led AI builder community at Yokohama National University. {when} JST: Build a Deadline Dashboard workshop & Studio Session. Free admission and meal, with a free 1-month ChatGPT Plus code for workshop attendees."
+      "ja": "横浜国立大学の学生がAIでものを作るコミュニティ。2月中旬（2/16〜2/26）に完全オンラインでShowcase（成果発表会）を開催予定。参加無料・ChatGPT Plus 1か月無料特典つき。",
+      "en": "Student-led AI builder community at Yokohama National University. Planning a fully online Showcase in mid-February (Feb 16–26). Free admission with a 1-month free ChatGPT Plus perk."
     },
     "share_image": {
       "file": "share.jpg",
@@ -237,24 +237,17 @@
         },
         "body": {
           "ja": [
-            "冒頭の太平洋を越える映像から、3D分子ビューア、ページ全体の設計とコードまで、すべて「何を作るか」を明確に描き、AIを自律的に走らせて形にしました。ワークショップとStudio Sessionでは、まさにこの『必要なものを自分で作りきる力』をその場で一緒に身につけます。"
+            "3D分子ビューアから、ページ全体の設計とコードまで、すべて「何を作るか」を明確に描き、AIを自律的に走らせて形にしました。ワークショップとStudio Sessionでは、まさにこの『必要なものを自分で作りきる力』をその場で一緒に身につけます。"
           ],
           "en": [
-            "For everything from the trans-Pacific opening film and the 3D molecular viewer to the design and code of each page, we first set out what we wanted to make, then let AI build it. At the Workshop and Studio Session, we’ll practice building the tools we need ourselves."
+            "From the 3D molecular viewer to the design and code of each page, we first set out what we wanted to make, then let AI build it. At the Workshop and Studio Session, we’ll practice building the tools we need ourselves."
           ]
         },
         "built_label": {
           "ja": "AIとの対話で作ったもの。選ぶと映像が流れます",
-          "en": "Built through dialogue with AI. Select one to play its film"
+          "en": "Built through dialogue with AI. Select to play its film"
         },
         "built": [
-          {
-            "what": {
-              "ja": "このページの冒頭の映像",
-              "en": "The opening film on this page"
-            },
-            "video": "built-film"
-          },
           {
             "what": {
               "ja": "てのひら分子",
@@ -288,12 +281,12 @@
         "en": "Participants receive ChatGPT Plus for free."
       },
       "register": {
-        "ja": "{md}のワークショップに参加登録する",
-        "en": "Register for the {md} workshop"
+        "ja": "2月Showcaseの日程アンケートに答える",
+        "en": "Vote on Feb Showcase dates"
       },
       "details": {
-        "ja": "日時・場所・持ち物を見る",
-        "en": "Date, place, and what to bring"
+        "ja": "今後の開催予定・質問フォームを見る",
+        "en": "See upcoming events & Q&A"
       }
     },
     "pause": {
@@ -349,123 +342,142 @@
   },
   "events": [
     {
-      "_note": "state は set（決定）か plan（調整中）。終わった回は records に移す。home: true の回が、入口ページの登録ボタンと開催案内の先頭に出る。name は、開催案内の登録欄に題として大きく出す回の名前（state が set の回に書く）。",
-      "state": "set",
+      "_note": "state は set（決定）か plan（調整中）。終わった回は records に移す。home: true の回が、入口ページのメインボタンと開催案内の先頭に出る。",
+      "state": "plan",
       "home": true,
-      "date": "2026-12-04",
-      "start": "18:30",
-      "end": "19:30",
       "name": {
-        "ja": "第2回ワークショップ",
-        "en": "Workshop 2"
+        "ja": "2月オンライン Showcase（成果発表会）",
+        "en": "Mid-February Online Showcase"
       },
       "kind": {
-        "ja": "ワークショップ",
-        "en": "Workshop"
+        "ja": "Showcase",
+        "en": "Showcase"
       },
       "short": {
-        "ja": "ワークショップ",
-        "en": "Workshop"
+        "ja": "Showcase",
+        "en": "Showcase"
       },
       "title": {
-        "ja": "締切のダッシュボードを作る",
-        "en": "Build a Deadline Dashboard"
+        "ja": "2月中旬（2/16〜2/26）完全オンライン開催・日程調整中",
+        "en": "Mid-February (Feb 16–26) · Fully Online (Date TBD)"
       },
       "what": {
-        "ja": "ChatGPTとCodexを使い、授業の課題と締切を1画面にまとめるページを一緒に作ります。",
-        "en": "Using ChatGPT and Codex, we build a single page together to track your course assignments and deadlines."
+        "ja": "横浜国立大学の学生・大学院生・OB/OGが、ChatGPTやCodexを使ったユニークな活用事例や制作物を共有するオンライン発表会です。発表者の募集も進めています。",
+        "en": "An online showcase where YNU students, graduate students, and alumni share practical and creative ways they use ChatGPT and Codex."
       },
       "where": {
-        "ja": "横浜市常盤台コミュニティハウス",
-        "en": "Tokiwadai Community House, Yokohama (横浜市常盤台コミュニティハウス)"
-      },
-      "bring": {
-        "ja": "ノートPC（MacまたはWindows）。事前にChatGPTのデスクトップアプリを入れておいてください。",
-        "en": "A laptop (Mac or Windows) with the ChatGPT desktop app installed beforehand."
+        "ja": "完全オンライン（Zoom / Google Meet予定・Discord不要）",
+        "en": "Fully online (Zoom / Google Meet, no Discord required)"
       },
       "perk": {
-        "ja": "参加者にChatGPT Plusの1か月無料コードを配ります。すでにPlusを使っている人も受け取れます。無料期間のあとは、解約しないと有料プランに切り替わります。",
-        "en": "Attendees receive a 1-month free ChatGPT Plus code. Current Plus users can also redeem it. After the free month, it renews as a paid plan unless you cancel."
+        "ja": "参加者全員にChatGPT Plusの1か月無料アクセスを提供します。発表者にはCodexクレジットとOpenAIのFeatured Projectsバッジが付与されます。",
+        "en": "All attendees receive 1-month free ChatGPT Plus access. Presenters receive Codex credits and an OpenAI Featured Projects badge."
       },
-      "food": {
-        "ja": "無料（会場で食事が出ます）",
-        "en": "Free (meal provided at the venue)"
+      "cta": {
+        "ja": "日程アンケートに答える（匿名・30秒）",
+        "en": "Answer the date survey (anonymous, 30 sec)"
       },
-      "url": "https://luma.com/kcafukio",
-      "poster": {
-        "file": "poster-2026-12-04.jpg",
-        "size": [1102, 1427],
-        "alt": {
-          "ja": "12月4日（金）18:30–20:30、常盤台コミュニティハウス 集会室1・2で開くChatGPT体験ワークショップのポスター。課題や予定の締切をまとめて確認できるアプリを作る。参加無料・食事あり、ChatGPT Plus 1か月無料。18:30からワークショップ、19:30からStudio Session。",
-          "en": "Poster for the ChatGPT hands-on workshop on Friday, Dec 4, 18:30–20:30 at Tokiwadai Community House, rooms 1 and 2. We build an app that gathers assignment deadlines. Free, meal provided, one month of ChatGPT Plus free. Workshop from 18:30, Studio Session from 19:30."
-        }
-      }
-    },
-    {
-      "state": "set",
-      "date": "2026-12-04",
-      "start": "19:30",
-      "end": "20:30",
-      "name": {
-        "ja": "第1回 Studio Session",
-        "en": "Studio Session 1"
-      },
-      "kind": {
-        "ja": "Studio Session",
-        "en": "Studio Session"
-      },
-      "title": {
-        "ja": "自分の作りたいものを作る作業会",
-        "en": "Open Work Session: Build What You Want"
-      },
-      "short": {
-        "ja": "作業会",
-        "en": "Studio Session"
-      },
-      "what": {
-        "ja": "前の回に続けて同じ会場で開きます。各自が作りたいものを作り、分からないところはその場で質問できます。",
-        "en": "Held right after the workshop in the same room. Work on whatever you want to build, and ask questions on the spot."
-      },
-      "where": {
-        "ja": "横浜市常盤台コミュニティハウス",
-        "en": "Tokiwadai Community House, Yokohama (横浜市常盤台コミュニティハウス)"
-      },
-      "bring": {
-        "ja": "ノートPC（MacまたはWindows）。事前にChatGPTのデスクトップアプリを入れておいてください。",
-        "en": "A laptop (Mac or Windows) with the ChatGPT desktop app installed beforehand."
-      },
-      "food": {
-        "ja": "無料（会場で食事が出ます）",
-        "en": "Free (meal provided at the venue)"
-      },
-      "url": "https://luma.com/z8uvg595"
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfWUwbPpfySUjPEaxjIxFdsA8CtTR0JWrWqdYnG7g3lxio1mA/viewform"
     },
     {
       "state": "plan",
       "title": {
-        "ja": "第3回・第4回ワークショップ",
-        "en": "Workshops 3 and 4"
+        "ja": "第3回ワークショップ（1月中旬予定）",
+        "en": "Workshop 3 (Mid-January, TBD)"
       },
       "note": {
-        "ja": "日程を調整中です。決まったらLumaに載せます。",
-        "en": "Dates are being arranged. We will post them on Luma once decided."
+        "ja": "1月15日（金）を候補に会場・日程を調整中です。決まりしだいLINEオープンチャットとLumaでお知らせします。",
+        "en": "Dates and venue are being arranged (tentatively targeting Fri, Jan 15). Updates will be posted on LINE OpenChat and Luma."
       }
     },
     {
       "state": "plan",
       "title": {
-        "ja": "Showcase（作ったものの発表会）",
-        "en": "Showcase (participants present what they made)"
+        "ja": "Studio Session（1〜2月に計4回予定）",
+        "en": "Studio Sessions (4 sessions planned in Jan–Feb)"
       },
       "note": {
-        "ja": "日程を調整中です。決まったらLumaに載せます。",
-        "en": "The date is being arranged. We will post it on Luma once decided."
+        "ja": "各自が作りたいものを作りながら相談できる作業会です。春休み中も含めオンライン参加に対応予定です。日程は決まりしだいLINEオープンチャットでお知らせします。",
+        "en": "Open work sessions where you can build your own projects and ask questions. Online participation will be supported, including during spring break."
+      }
+    },
+    {
+      "state": "plan",
+      "title": {
+        "ja": "第4回ワークショップ（2月オンライン予定）",
+        "en": "Workshop 4 (February, Online)"
+      },
+      "note": {
+        "ja": "春休み中に完全オンラインで開催予定です。日程が決まりしだいLINEオープンチャットとLumaでお知らせします。",
+        "en": "Planned to be held fully online during spring break. Dates will be posted on LINE OpenChat and Luma once confirmed."
       }
     }
   ],
   "records": [
     {
       "_note": "新しい回を上に足す。slug は URL になる（archive/<slug>/）。photos は assets/photos/ に置いたファイル名。",
+      "slug": "2026-12-04",
+      "date": "2026-12-04",
+      "title": {
+        "ja": "第2回ワークショップと第1回 Studio Session",
+        "en": "Workshop 2 and Studio Session 1"
+      },
+      "where": {
+        "ja": "横浜市常盤台コミュニティハウス、横浜国立大学 図書館",
+        "en": "Tokiwadai Community House and the YNU Library, Yokohama"
+      },
+      "body": {
+        "ja": "28人が参加し、ChatGPTとCodexで授業の課題と締切を1画面にまとめるページを作りました。会場にWi-Fiがなかったため、続くStudio Sessionは大学の図書館のワーキングスペースに移って開き、各自が作りたいものに取り組みました。",
+        "en": "28 students joined and built a page that gathers course assignments and deadlines on one screen with ChatGPT and Codex. The venue had no Wi-Fi, so we moved the Studio Session that followed to a working space in the university library, where everyone worked on what they wanted to build."
+      },
+      "photos": [
+        {
+          "file": "session2-hands.jpg",
+          "alt": {
+            "ja": "第2回ワークショップで、スクリーンの問いかけに参加者が手を挙げている様子を後ろから写した写真",
+            "en": "Students raising their hands to a question on the screen at Workshop 2, seen from the back"
+          }
+        },
+        {
+          "file": "session2-wide.jpg",
+          "alt": {
+            "ja": "第2回ワークショップの会場全体。運営メンバーの学生がスクリーンの横に立ち、参加者が席でパソコンに向かっている",
+            "en": "The whole Workshop 2 room, with a student organizer standing by the screen and students working on laptops"
+          }
+        },
+        {
+          "file": "session2-talk.jpg",
+          "alt": {
+            "ja": "第2回ワークショップで、運営メンバーの学生がスクリーンの前で話している様子",
+            "en": "A student organizer speaking in front of the screen at Workshop 2"
+          }
+        },
+        {
+          "file": "session2-side.jpg",
+          "alt": {
+            "ja": "第2回ワークショップで、運営メンバーの学生のスライドを参加者が横から聞いている様子",
+            "en": "Students listening to a student organizer's slides at Workshop 2, seen from the side"
+          }
+        }
+      ],
+      "materials": [
+        {
+          "label": {
+            "ja": "当日の案内ページ（締切アプリの作り方）",
+            "en": "Session guide (building the deadline app)"
+          },
+          "url": "https://osc-guide-42b63118.postrelay-cloudflare.workers.dev/"
+        },
+        {
+          "label": {
+            "ja": "てのひら分子",
+            "en": "Palm Molecule"
+          },
+          "url": "https://rasokiwayami.github.io/molecule-viewer/"
+        }
+      ]
+    },
+    {
       "slug": "2026-10-22",
       "date": "2026-10-22",
       "title": {
@@ -530,7 +542,10 @@
         "en": "1st year, Physics and Applied Physics Program, Department of Mathematics, Physics, Electrical Engineering and Computer Science, College of Engineering Science"
       },
       "photo": "lead-sora.jpg",
-      "photo_size": [512, 512]
+      "photo_size": [
+        512,
+        512
+      ]
     },
     {
       "name": {
@@ -542,7 +557,10 @@
         "en": "1st year, College of Business Administration"
       },
       "photo": "lead-towa.jpg",
-      "photo_size": [600, 600]
+      "photo_size": [
+        600,
+        600
+      ]
     }
   ],
   "about": {
@@ -551,8 +569,8 @@
       "en": "OpenAI Student Collective is a program in which OpenAI selects student Campus Leads at each university. The two students below plan and run sessions where we build things together with ChatGPT and Codex."
     },
     "contact": {
-      "ja": "質問や写真の削除の希望は、メールかフォームで受け付けます。開催のお知らせはLINEオープンチャットに出します。",
-      "en": "Send questions or photo removal requests by email or the form. Session updates are posted on LINE OpenChat."
+      "ja": "質問や写真の削除の希望は、メールかフォームで受け付けます。開催のお知らせはLINEオープンチャットに出します。オープンチャットは、入ったあとに自分で通知をオンにしないと知らせが届きません。",
+      "en": "Send questions or photo removal requests by email or the form. Session updates are posted on LINE OpenChat. In OpenChat, turn on notifications yourself after joining, or you will not receive updates."
     }
   }
 }

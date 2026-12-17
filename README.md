@@ -16,10 +16,9 @@
 
 ## 更新の仕方
 
-1. `content/site.json` を直す（ボタンや小見出しなど決まった文言は `content/ui.json`）。日本語（`ja`）と英語（`en`）を同じ意味にそろえる。
-2. `python3 build.py` で `docs/` を作り直す。
-3. `python3 check.py` でリンクと表記を確かめる。
-4. commit して push する。
+1. [掲載内容](content/site.json)を直します。ボタンや小見出しなどの固定文言は [画面の文言](content/ui.json) にあります。日本語（`ja`）と英語（`en`）で意味をそろえます。
+2. [手元で生成と点検](#手元で見る)を行います。`build.py` は既存の `docs/` を削除してから作り直すため、手編集したい内容は先に元データへ反映します。
+3. 差分を確認します。公開する場合は、送信先のリポジトリ、ブランチ、配信対象のフォルダと公開の承認を確認します。
 
 | 直したいこと | 場所（`content/site.json`） |
 |---|---|
@@ -41,7 +40,7 @@
 ## 作り
 
 - `build.py`（Python 3 の標準ライブラリだけで動く）が、1つのデータから日英の全ページを作ります。上下の帯とメニューは全ページ共通です。
-- `docs/` が公開する中身です。GitHub Pages では「main ブランチの `/docs`」を公開元にします。`docs/` は手で直さず、`build.py` で作り直します。
+- `docs/` が配信する中身です。GitHub Pagesでブランチから配信する構成例は `main` の `/docs` です。手元の生成結果だけでは、実際の公開先や公開状況はわかりません。
 - ページどうしのリンクはすべて相対なので、`/ynu-student-collective/` の下でも、独自ドメインの直下でも、そのまま動きます。置き場を変えたときに直すのは `site.base_url`（検索や共有のためのURL）だけです。
 - `docs/404.html` は、見つからないURLに GitHub Pages が出すページです。どの階層のURLでも同じHTMLが出るので、スタイルを内に持ち、リンクを `site.base_url` からの絶対URLで書いています（文言は `content/ui.json` の `notfound_*`）。
 - 見た目は `assets/style.css`、動きは `assets/site.js`。外部CDNから読み込むファイルはありません。
@@ -63,24 +62,16 @@
 
 ## 手元で見る
 
-```sh
-python3 build.py && python3 check.py
-python3 -m http.server 8000 --directory docs
-```
+ルートで `python3 build.py && python3 check.py` を実行します。既定の14ページについてリンク、禁止表現、免責表示、登録先を点検します。
 
-`http://localhost:8000/` を開きます（ESモジュールを使うため、ファイルを直接開くと映像と3D描画は出ません）。
-
-全ページの画面写真を幅1440と390で撮り、横のはみ出しとエラーを測る点検（[Playwright](https://playwright.dev/) が要ります）：
+**画面を確認する場合**は次を実行し、[日本語版](http://127.0.0.1:8000/)と[英語版](http://127.0.0.1:8000/en/)を開きます。ファイルを直接開くと映像や3D描画が出ません。
 
 ```sh
-node shots.cjs http://localhost:8000/
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-冒頭の映像の最後の場面を変えたら、共有カードの画像を作り直します（repo の直下を配信して実行します）：
+別の端末で `node shots.cjs http://127.0.0.1:8000/` を実行すると、幅1,440pxと390pxで全ページを撮り、横のはみ出しとエラーを調べます。画像は `shots/` に入ります。画面写真と共有カードの作成にはPlaywrightが必要です。別の場所にあれば `PW` にパッケージの配置先を指定します。
 
-```sh
-python3 -m http.server 8001
-node share.cjs http://localhost:8001/
-```
+**共有カードを作り直す場合**は、[冒頭の映像](hero/README.md#手元で見る)の最終場面を確認します。ルートを8001番で配信した状態で、別の端末から `node share.cjs http://127.0.0.1:8001/` を実行します。`assets/media/share.jpg` を更新したら、再度ビルドして点検します。
 
-Playwright を別の場所に入れている場合は、環境変数 `PW` にその場所を指定します。
+確認後は各サーバーを起動した端末で Ctrl+C を押します。

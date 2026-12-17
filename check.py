@@ -2,11 +2,13 @@
 """docs/ の点検。使い方: python3 build.py && python3 check.py
 内部リンクの行き先、書いてはいけない語、下の断り書き、ホームから次の回の登録ページへ1回で行けること、ページ数、
 見つからないURLに出すページ（404.html）のリンクが絶対URLであることを確かめる。"""
+import json
 import re
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).parent / "docs"
+ROOT = Path(__file__).parent
+OUT = ROOT / "docs"
 # 検査対象の文字列を、この検査ファイル自体にそのまま置かない。
 BANNED = [
     "OpenAI" + "主催",
@@ -62,9 +64,12 @@ else:
 
 if len(pages) < 12:
     errors.append(f"ページが足りない（{len(pages)}）")
+# 次の回（events の home: true）の登録ページ。日付を書き換えずに済むよう site.json から引く
+SITE_DATA = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+next_ev = next(x for x in SITE_DATA["events"] if x.get("home"))
 for home in ["index.html", "en/index.html"]:
-    if "https://luma.com/kcafukio" not in (OUT / home).read_text(encoding="utf-8"):
-        errors.append(f"{home}: 12/4の登録ページへ1回で行けない")
+    if next_ev["url"] not in (OUT / home).read_text(encoding="utf-8"):
+        errors.append(f"{home}: 次の回（{next_ev['date']}）の登録ページへ1回で行けない")
 
 print(f"{len(pages)} pages checked")
 if errors:

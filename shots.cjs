@@ -5,7 +5,7 @@ const { chromium } = require(process.env.PW || 'playwright');
 const path = require('path');
 const fs = require('fs');
 const base = process.argv[2];
-const pages = ['', 'events/', 'archive/', 'archive/2026-10-22/', 'projects/', 'about/'];
+const pages = ['', 'events/', 'archive/', 'archive/2026-12-04/', 'archive/2026-10-22/', 'projects/', 'about/'];
 const name = (lang, p) => `${lang}-${p ? p.replace(/\/$/, '').replace(/\//g, '-') : 'home'}`;
 (async () => {
   fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });

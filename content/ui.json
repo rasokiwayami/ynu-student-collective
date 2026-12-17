@@ -17,8 +17,8 @@
     "en": "&"
   },
   "open_full_app": {
-    "ja": "全40種・カメラ操作つきの画面を開く",
-    "en": "Open full version (40 molecules & camera control)"
+    "ja": "全61種・カメラ操作つきの画面を開く",
+    "en": "Open full version (61 molecules & camera control)"
   },
   "where": {
     "ja": "場所",
@@ -89,8 +89,8 @@
     "en": "Get session updates (LINE OpenChat)"
   },
   "c_form": {
-    "ja": "フォームで問い合わせる（Googleフォーム）",
-    "en": "Send an inquiry (Google Form)"
+    "ja": "質問・問い合わせフォーム（匿名OK・Googleフォーム）",
+    "en": "Questions & Inquiry Form (Google Form)"
   },
   "c_mail": {
     "ja": "メールで連絡する",
@@ -145,8 +145,8 @@
     "en": "Getting started with ChatGPT (OpenAI's guide)"
   },
   "cd_label": {
-    "ja": "12月4日 18:30の開始まで",
-    "en": "Until we start on Dec 4, 18:30"
+    "ja": "12月18日 18:30の開始まで",
+    "en": "Until we start on Dec 18, 18:30"
   },
   "cd_d": {
     "ja": "日",
@@ -165,8 +165,12 @@
     "en": "s"
   },
   "cd_end_h": {
-    "ja": "12月4日（金）18:30、常盤台コミュニティハウスで開きます。",
-    "en": "Friday, Dec 4, 18:30 at Tokiwadai Community House."
+    "ja": "2月中旬（2/16〜2/26）に完全オンラインで Showcase を開催予定です。",
+    "en": "We’re planning a fully online Showcase in mid-February (Feb 16–26)."
+  },
+  "upcoming_h": {
+    "ja": "今後の開催予定（日程調整中）",
+    "en": "Upcoming Planned Sessions"
   },
   "closing_welcome": {
     "ja": "横国生なら誰でも歓迎です、ぜひご参加ください！",
