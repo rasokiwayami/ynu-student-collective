@@ -5,7 +5,9 @@
 .when span {font-size:.85rem;color:var(--ink-soft);border-left:1px solid var(--line);padding-left:1em}
 .upcoming h1 {font-size:clamp(1.75rem,3.42vw,3rem);letter-spacing:-.025em;line-height:1.42;margin:.48em 0}
 .upcoming i {font-family:var(--ff-serif);color:var(--terra);font-style:normal}
-.venue {font-weight:600;font-size:var(--fs-lead)}
+.venue {font-weight:700;font-size:clamp(1.25rem,2.35vw,2.125rem);color:var(--blue);line-height:1.4;letter-spacing:-.02em}
+.acts--rows p.acts-when,.acts--rows .acts-when dt {font-size:clamp(1.05rem,1.35vw,1.25rem);font-weight:700;color:var(--blue);text-wrap:balance}
+@media(max-width:54rem){.venue{font-size:clamp(1.25rem,6vw,1.85rem)}}
 .intro {margin:.55rem 0 1.65rem;max-width:30em}
 .up-links {gap:1.1rem 1.6rem;font-size:.94rem}
 .up-links .cta {margin-right:25%;white-space:nowrap;font-size:clamp(.86rem,1.2vw,1rem);min-width:auto;padding:1em 1.25em;min-height:3.35rem}

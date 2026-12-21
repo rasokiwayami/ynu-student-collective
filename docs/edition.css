@@ -188,3 +188,7 @@
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important;animation:none!important}
 }
+
+.next-what .mode {display:inline-block;font-size:clamp(1.125rem,1.55vw,1.4rem);font-weight:700;color:var(--blue);line-height:1.5;margin-top:.2rem;letter-spacing:-.02em}
+.hero-text .join-mode {display:inline-block;margin-top:.75rem;font-weight:700;color:var(--blue);font-size:clamp(.9rem,1.3vw,1.125rem);line-height:1.6;text-underline-offset:.25em;text-decoration:underline;text-decoration-thickness:1px}
+.hero-text .join-mode:is(:hover,:focus-visible) {color:var(--terra-deep)}
