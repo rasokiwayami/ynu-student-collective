@@ -58,7 +58,7 @@ measure();place()
 const shots=[...document.querySelectorAll('.shot')],shotCap=document.querySelector('.shots .caption');if(!shots.length)return
 shots.forEach(b=>b.addEventListener('click',()=>{if(!b.classList.contains('is-sub'))return
 shots.forEach(s=>{const main=s===b;s.classList.toggle('is-main',main);s.classList.toggle('is-sub',!main)
-if(main){s.removeAttribute('aria-label');shotCap.textContent=s.dataset.cap}else s.setAttribute('aria-label',s.dataset.cap.split('　')[0]+'の写真を大きく表示する')})}))
+if(main){s.removeAttribute('aria-label');shotCap.textContent=s.dataset.cap}else s.setAttribute('aria-label',document.documentElement.lang==='en'?'Enlarge photo: '+s.dataset.cap:s.dataset.cap.split('　')[0]+'の写真を大きく表示する')})}))
 })()
 // てのひら分子の本体は、枠が見えてから読み込む（読み込み時に本体が親ページを動かすのを避ける）
 ;(()=>{const live=document.querySelector('.work-live');if(!live)return

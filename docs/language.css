@@ -1,0 +1,53 @@
+.header .wrap{gap:.65rem}
+.header .toc{margin-left:auto}
+.language{display:inline-grid;place-items:center;min-width:2.75rem;min-height:2.75rem;font-size:.875rem;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:.28em}
+.language:hover{color:#ffac81}
+@media(min-width:68rem) and (max-width:77rem){.header .toc a{padding-inline:.68rem}}
+@media(max-width:67.99rem){
+ .language:hover{color:var(--blue)}
+ .header .toc{margin-left:0}
+}
+@media(max-width:25rem){
+ .header .wrap{gap:.25rem;padding-inline:.5rem}
+ .header .brand-name{font-size:clamp(.8rem,3.95vw,.99rem)}
+ .header .brand-name span{font-size:.73rem;letter-spacing:.015em}
+ .header .brand img{width:3.6rem;height:3.6rem}
+}
+html[lang=en] {--track:-.025em}
+html[lang=en] .brand-name span{letter-spacing:.005em}
+html[lang=en] .h1{line-height:1.1;font-weight:700}
+html[lang=en] :is(.h2,.h3){line-height:1.18;text-wrap:balance}
+html[lang=en] :is(.body,.lead,.acts-text,.trio p,.intro){line-height:1.6}
+html[lang=en] :is(.acts-name,.chan-name,.cta){letter-spacing:0}
+html[lang=en] .count-unit {display:block;font-size:.82rem;margin-top:.35rem}
+html[lang=en] .figs{gap:1rem}
+html[lang=en] .figs dt{font-size:.8rem}
+html[lang=en] .acts-when small{white-space:normal}
+html[lang=en] .examples-head .h2{word-break:normal}
+html[lang=en] .examples-list li{line-height:1.4;letter-spacing:-.018em}
+html[lang=en] #benefit-title{letter-spacing:-.015em}
+html[lang=en] .story h2{letter-spacing:-.02em;line-height:1.16}
+html[lang=en] .upcoming h1{line-height:1.12}
+html[lang=en] .trio b{line-height:1.4}
+html[lang=en] .date-links {flex-wrap:wrap}
+html[lang=en] .film-by .nowrap {white-space:normal}
+@media(max-width:67.99rem){
+ html[lang=en] .toc-n{display:none}
+}
+@media(max-width:48rem){
+ html[lang=en] .cta{font-size:.98rem;padding-inline:1rem;gap:.5rem}
+ html[lang=en] .chip{padding-inline:.75rem}
+ html[lang=en] .story summary{font-size:.87rem}
+ html[lang=en] .story summary b{font-size:1.25em}
+ html[lang=en] .acts:not(.acts--rows) .acts-when{display:block}
+ html[lang=en] .acts-when small{display:block;margin-left:0}
+ html[lang=en] .when{gap:.5rem;font-size:.9rem}
+ html[lang=en] .examples-list li{font-size:clamp(.9rem,4vw,1.2rem)}
+}
+@media(min-width:54.01rem){
+ html[lang=en] .up-links{display:grid;grid-template-columns:auto auto;justify-content:start}
+ html[lang=en] .up-links .cta{grid-column:1/-1;margin:0;justify-self:start}
+}
+@media(min-width:60rem){
+ html[lang=en] .acts:not(.acts--rows)>li{grid-template-columns:auto minmax(0,1fr) 10.75rem}
+}
