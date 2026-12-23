@@ -1,14 +1,25 @@
-.upcoming {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding-block:clamp(3rem,5vw,5rem)}
+.upcoming {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding-block:clamp(2rem,3.4vw,4rem)}
 .when,.up-links {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;font-weight:600}
 .when {color:var(--terra-deep);font-size:1.1rem}
-.when strong {font-size:1.6em;line-height:1.2}
+.when strong {font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
 .when span {font-size:.85rem;color:var(--ink-soft);border-left:1px solid var(--line);padding-left:1em}
-.upcoming h1 {font-size:clamp(1.75rem,3.42vw,3rem);letter-spacing:-.025em;line-height:1.42;margin:.48em 0}
+.upcoming h1 {font-size:clamp(1.5rem,2.6vw,2.25rem);letter-spacing:-.025em;line-height:1.42;margin:.48em 0}
 .upcoming i {font-family:var(--ff-serif);color:var(--terra);font-style:normal}
 .venue {font-weight:700;font-size:clamp(1.25rem,2.35vw,2.125rem);color:var(--blue);line-height:1.4;letter-spacing:-.02em}
 .acts--rows p.acts-when,.acts--rows .acts-when dt {font-size:clamp(1.05rem,1.35vw,1.25rem);font-weight:700;color:var(--blue);text-wrap:balance}
 @media(max-width:54rem){.venue{font-size:clamp(1.25rem,6vw,1.85rem)}}
-.intro {margin:.55rem 0 1.65rem;max-width:30em}
+.intro {margin:.3rem 0 1.1rem;max-width:30em}
+.slots {margin:0 0 1rem;border-top:1px solid var(--line)}
+.slots div {display:grid;grid-template-columns:8.5rem 1fr;gap:.2rem 1rem;padding:.5rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.slots dt {font-weight:600}
+.slots dd {margin:0;font-weight:700;font-size:1.05rem}
+.slots b {display:block;font-size:1.5rem;line-height:1.25;color:var(--blue)}
+.perk {display:block;background:#ffe27a;color:var(--ink);border-radius:.9rem;padding:.9rem 1.2rem 1rem;margin:0 0 1rem;text-decoration:none}
+.perk span,.perk small {display:block;font-size:.86rem;font-weight:600;line-height:1.5}
+.perk small {font-weight:400}
+.perk b {display:block;font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.3;letter-spacing:-.02em}
+@media(max-width:54rem){.venue{font-size:1.25rem}.slots div{grid-template-columns:6.3rem 1fr;gap:.75rem}.slots dt{font-size:.88rem;line-height:1.4}.slots dd{font-size:.94rem;line-height:1.5}.slots b{font-size:1.4rem}.perk{padding:.7rem 1rem}.perk b{font-size:1.4rem}html[lang=en] .perk b{font-size:1.28rem}}
+.perk .perk-2 {border-top:1px solid var(--line);margin-top:.5rem;padding-top:.45rem}
 .up-links {gap:1.1rem 1.6rem;font-size:.94rem}
 .up-links .cta {margin-right:25%;white-space:nowrap;font-size:clamp(.86rem,1.2vw,1rem);min-width:auto;padding:1em 1.25em;min-height:3.35rem}
 .up-links a:not(.cta),.speaker-note a {text-decoration:underline;text-underline-offset:.3em}
