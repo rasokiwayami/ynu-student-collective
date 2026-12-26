@@ -45,3 +45,4 @@
  .transport:not([hidden]) {gap:0}
  .story summary {font-size:.95rem;gap:.5rem}
 }
+.story .row-link {margin-right:1.4rem}
